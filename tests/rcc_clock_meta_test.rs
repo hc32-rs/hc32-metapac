@@ -23,10 +23,7 @@
 /// HAL 侧门控动作：按元数据极性决定置位/清零。
 /// 返回 (寄存器名, 字段名, 写入值)，模拟 HAL 对 PAC 的最终写操作。
 fn gate_action(p: &hc32_metapac::metadata::Peripheral) -> (&'static str, &'static str, bool) {
-    let rcc = p
-        .rcc
-        .as_ref()
-        .expect("USART 必须有 rcc 门控元数据");
+    let rcc = p.rcc.as_ref().expect("USART 必须有 rcc 门控元数据");
     let en = rcc
         .enable
         .as_ref()
@@ -120,7 +117,11 @@ fn rcc_and_usart_clock() {
             .iter()
             .find(|p| p.name == "USART3")
             .expect("F460 必须有 USART3");
-        assert_eq!(p3.rcc.as_ref().unwrap().bus, Some("apb2"), "USART3 属 APB2 域");
+        assert_eq!(
+            p3.rcc.as_ref().unwrap().bus,
+            Some("apb2"),
+            "USART3 属 APB2 域"
+        );
         assert_eq!(
             usart_kernel_hz(&clocks, p3, 1),
             2_000_000,
